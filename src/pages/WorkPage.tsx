@@ -203,7 +203,7 @@ export const WorkPage: React.FC = () => {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+          <div className="initiatives-grid">
             <div className="card" style={{ padding: '32px' }}>
               <div className="chip" style={{ marginBottom: '16px' }}>
                 National Hackathon
@@ -250,7 +250,7 @@ export const WorkPage: React.FC = () => {
           <p className="body-md" style={{ marginBottom: '28px' }}>
             Open to internships, technical placements, and software engineering collaborations.
           </p>
-          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
             <Link to="/contact" className="btn btn-dark">
               Get In Touch ↗
             </Link>

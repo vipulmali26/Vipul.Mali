@@ -37,7 +37,7 @@ export const ProjectsPage: React.FC = () => {
               <div className="project-eyebrow">
                 {flagship.category}
               </div>
-              <h2 className="project-name" style={{ fontSize: '32px' }}>
+              <h2 className="project-name" style={{ fontSize: 'clamp(24px, 4vw, 32px)' }}>
                 {flagship.title} — <em>{flagship.subtitle}</em>
               </h2>
               <p className="project-desc" style={{ fontSize: '15px' }}>
@@ -52,7 +52,7 @@ export const ProjectsPage: React.FC = () => {
                 ))}
               </div>
 
-              <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
                 <button
                   type="button"
                   className="btn btn-dark btn-sm"

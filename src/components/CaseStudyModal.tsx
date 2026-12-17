@@ -43,14 +43,14 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ duration: 0.3, ease: 'easeOut' }}
-          className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FAFAFA] dark:bg-[#141414] border border-neutral-200 dark:border-neutral-800 shadow-2xl p-6 sm:p-10 z-10 text-neutral-800 dark:text-neutral-200"
+          className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FAFAFA] dark:bg-[#141414] border border-neutral-200 dark:border-neutral-800 shadow-2xl p-5 sm:p-10 z-10 text-neutral-800 dark:text-neutral-200"
           role="dialog"
           aria-modal="true"
         >
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-6 right-6 p-2 rounded-full bg-neutral-200/80 dark:bg-neutral-800/80 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-600 dark:text-neutral-300 transition-colors"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2 rounded-full bg-neutral-200/80 dark:bg-neutral-800/80 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-600 dark:text-neutral-300 transition-colors"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />

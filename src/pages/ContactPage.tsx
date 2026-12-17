@@ -168,31 +168,31 @@ export const ContactPage: React.FC = () => {
               <div className="contact-links">
                 <a href={`mailto:${personalInfo.email}`} className="contact-row">
                   <Mail className="w-5 h-5" />
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <div style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--ink-50)' }}>Email</div>
-                    <div style={{ fontWeight: 500, color: 'var(--ink)' }}>{personalInfo.email}</div>
+                    <div style={{ fontWeight: 500, color: 'var(--ink)', overflowWrap: 'anywhere' }}>{personalInfo.email}</div>
                   </div>
                 </a>
 
                 <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="contact-row">
                   <Github className="w-5 h-5" />
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <div style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--ink-50)' }}>GitHub</div>
-                    <div style={{ fontWeight: 500, color: 'var(--ink)' }}>github.com/vipulmali26</div>
+                    <div style={{ fontWeight: 500, color: 'var(--ink)', overflowWrap: 'anywhere' }}>github.com/vipulmali26</div>
                   </div>
                 </a>
 
                 <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="contact-row">
                   <Linkedin className="w-5 h-5" />
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <div style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--ink-50)' }}>LinkedIn</div>
-                    <div style={{ fontWeight: 500, color: 'var(--ink)' }}>linkedin.com/in/vipulmli26</div>
+                    <div style={{ fontWeight: 500, color: 'var(--ink)', overflowWrap: 'anywhere' }}>linkedin.com/in/vipulmli26</div>
                   </div>
                 </a>
 
                 <div className="contact-row">
                   <MapPin className="w-5 h-5" />
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <div style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--ink-50)' }}>Location</div>
                     <div style={{ fontWeight: 500, color: 'var(--ink)' }}>{personalInfo.location}</div>
                   </div>
