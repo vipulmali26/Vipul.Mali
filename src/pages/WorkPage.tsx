@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Github, Linkedin, Mail, ArrowRight, FileText, Download, ExternalLink } from 'lucide-react';
 import { personalInfo, impactMetrics } from '../data/personal';
@@ -9,24 +9,6 @@ import { CaseStudyModal } from '../components/CaseStudyModal';
 
 export const WorkPage: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [hasResumePdf, setHasResumePdf] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    fetch('/resume.pdf', { method: 'HEAD' })
-      .then((res) => {
-        const contentType = res.headers.get('content-type') || '';
-        if (active && res.ok && contentType.toLowerCase().includes('pdf')) {
-          setHasResumePdf(true);
-        }
-      })
-      .catch(() => {
-        if (active) setHasResumePdf(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   return (
     <>
@@ -282,29 +264,25 @@ export const WorkPage: React.FC = () => {
             <div className="resume-banner-actions">
               <Link to="/resume" className="btn btn-dark">
                 <FileText className="w-4 h-4" />
-                <span>View Resume Section</span>
+                <span>View Resume</span>
               </Link>
-              {hasResumePdf && (
-                <>
-                  <a
-                    href="/resume.pdf"
-                    download="Vipul_Mali_Resume.pdf"
-                    className="btn btn-outline"
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>Download PDF</span>
-                  </a>
-                  <a
-                    href="/resume.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline btn-sm"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Open PDF</span>
-                  </a>
-                </>
-              )}
+              <a
+                href="/resume.pdf"
+                download="Vipul_Mali_Resume.pdf"
+                className="btn btn-outline"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download PDF</span>
+              </a>
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline btn-sm"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Open PDF</span>
+              </a>
             </div>
           </div>
         </div>
