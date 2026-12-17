@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Github, Linkedin, Mail, ExternalLink, ArrowRight, Sparkles } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowRight, FileText, Download, ExternalLink } from 'lucide-react';
 import { personalInfo, impactMetrics } from '../data/personal';
 import { projects, Project } from '../data/projects';
 import { PhotoCard3D } from '../components/PhotoCard3D';
@@ -9,6 +9,24 @@ import { CaseStudyModal } from '../components/CaseStudyModal';
 
 export const WorkPage: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [hasResumePdf, setHasResumePdf] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/resume.pdf', { method: 'HEAD' })
+      .then((res) => {
+        const contentType = res.headers.get('content-type') || '';
+        if (active && res.ok && contentType.toLowerCase().includes('pdf')) {
+          setHasResumePdf(true);
+        }
+      })
+      .catch(() => {
+        if (active) setHasResumePdf(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <>
@@ -236,6 +254,57 @@ export const WorkPage: React.FC = () => {
                 <span className="chip">pgvector</span>
                 <span className="chip">FastAPI</span>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Resume Section */}
+      <section id="resume" className="section" style={{ borderTop: '1px solid var(--border)' }}>
+        <div className="container">
+          <div className="resume-banner-card card">
+            <div style={{ maxWidth: '580px' }}>
+              <div className="section-label">Resume</div>
+              <h2 className="display-md" style={{ marginBottom: '12px' }}>
+                Curriculum Vitae &amp; <em>Background</em>
+              </h2>
+              <p className="body-md" style={{ marginBottom: '20px' }}>
+                {personalInfo.degree} at {personalInfo.college} (Expected {personalInfo.expectedGraduation}). Focused on Generative AI, RAG pipelines, FastAPI backends, and software engineering.
+              </p>
+              <div className="chips-row">
+                <span className="chip">Python &amp; FastAPI</span>
+                <span className="chip">RAG &amp; AI Agents</span>
+                <span className="chip">MySQL</span>
+                <span className="chip">SIH Team Avinya</span>
+              </div>
+            </div>
+
+            <div className="resume-banner-actions">
+              <Link to="/resume" className="btn btn-dark">
+                <FileText className="w-4 h-4" />
+                <span>View Resume Section</span>
+              </Link>
+              {hasResumePdf && (
+                <>
+                  <a
+                    href="/resume.pdf"
+                    download="Vipul_Mali_Resume.pdf"
+                    className="btn btn-outline"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download PDF</span>
+                  </a>
+                  <a
+                    href="/resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline btn-sm"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Open PDF</span>
+                  </a>
+                </>
+              )}
             </div>
           </div>
         </div>

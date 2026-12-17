@@ -6,6 +6,7 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { WorkPage } from './pages/WorkPage';
 import { AboutPage } from './pages/AboutPage';
 import { ProjectsPage } from './pages/ProjectsPage';
+import { ResumePage } from './pages/ResumePage';
 import { ContactPage } from './pages/ContactPage';
 
 function ScrollToTop() {
@@ -83,6 +84,7 @@ export const App: React.FC = () => {
               <Route path="/" element={<WorkPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/resume" element={<ResumePage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="*" element={<WorkPage />} />
             </Routes>

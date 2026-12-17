@@ -67,6 +67,9 @@ export const Navbar: React.FC = () => {
             <NavLink to="/projects" className={({ isActive }) => (isActive ? 'active' : '')}>
               Projects
             </NavLink>
+            <NavLink to="/resume" className={({ isActive }) => (isActive ? 'active' : '')}>
+              Resume
+            </NavLink>
             <NavLink to="/contact" className={({ isActive }) => (isActive ? 'active' : '')}>
               Contact
             </NavLink>
@@ -109,6 +112,9 @@ export const Navbar: React.FC = () => {
           </NavLink>
           <NavLink to="/projects" onClick={() => setMobileMenuOpen(false)}>
             Projects
+          </NavLink>
+          <NavLink to="/resume" onClick={() => setMobileMenuOpen(false)}>
+            Resume
           </NavLink>
           <NavLink to="/contact" onClick={() => setMobileMenuOpen(false)}>
             Contact
